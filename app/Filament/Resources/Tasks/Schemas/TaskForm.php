@@ -21,6 +21,17 @@ class TaskForm
                     ->rows(4)
                     ->nullable(),
 
+                Forms\Components\Select::make('status')
+                    ->label('Task Status')
+                    ->options([
+                        'pending' => 'Pending',
+                        'half' => '50% Completed',
+                        'completed' => 'Completed',
+                    ])
+                    ->default('pending')
+                    ->required()
+                    ->native(false), // ✅ comma here, not semicolon
+
                 // 👇 Hidden field to store the logged-in user's ID
                 Forms\Components\Hidden::make('user_id')
                     ->default(auth()->id()),

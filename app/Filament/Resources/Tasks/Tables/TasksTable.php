@@ -26,6 +26,17 @@ class TasksTable
 
             // 👇 Columns shown in the table
             ->columns([
+
+                TextColumn::make('status')
+                    ->label('Status')
+                    ->badge()
+                    ->colors([
+                        'warning' => 'pending',
+                        'info' => 'half',
+                        'success' => 'completed',
+                    ])
+                    ->sortable(),
+                    
                 TextColumn::make('title')
                     ->label('Title')
                     ->sortable()
@@ -39,6 +50,8 @@ class TasksTable
                     ->label('Created On')
                     ->dateTime('d M Y, h:i A')
                     ->sortable(),
+            
+                
             ])
 
             // 👇 Optional filters

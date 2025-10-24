@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('tasks', function (Blueprint $table) {
-            //
+            // Add your new column definition here
+            $table->string('status')->nullable()->after('existing_column_name'); 
+            // The ->after() is optional but helps with column order.
         });
     }
 
@@ -22,7 +24,8 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('tasks', function (Blueprint $table) {
-            //
+            // Define how to reverse the change (e.g., drop the column)
+            $table->dropColumn('status');
         });
     }
 };

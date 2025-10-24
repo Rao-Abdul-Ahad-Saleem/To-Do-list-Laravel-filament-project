@@ -16,6 +16,7 @@ class Task extends Model
         'title',
         'description',
         'user_id',
+        'status',
     ];
 
     // Each Task belongs to one User
